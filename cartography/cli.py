@@ -808,6 +808,15 @@ class CLI:
             ),
         )
         parser.add_argument(
+            "--nscale-token-env-var",
+            type=str,
+            default=None,
+            help=(
+                "The name of an environment variable containing a Nscale API token. "
+                "Required if you are using the Nscale intel module. Ignored otherwise."
+            ),
+        )
+        parser.add_argument(
             "--airbyte-client-id",
             type=str,
             default=None,
@@ -1420,6 +1429,15 @@ class CLI:
             config.anthropic_apikey = os.environ.get(config.anthropic_apikey_env_var)
         else:
             config.anthropic_apikey = None
+
+        # Nscale config
+        if config.nscale_token_env_var:
+            logger.debug(
+                f"Reading Nscale API token from environment variable {config.nscale_token_env_var}",
+            )
+            config.nscale_token = os.environ.get(config.nscale_token_env_var)
+        else:
+            config.nscale_token = None
 
         # Airbyte config
         if config.airbyte_client_id and config.airbyte_client_secret_env_var:

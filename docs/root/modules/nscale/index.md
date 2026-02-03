@@ -1,0 +1,6 @@
+# Nscale
+
+```{toctree}
+config
+schema
+```

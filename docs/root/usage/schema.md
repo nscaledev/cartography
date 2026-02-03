@@ -90,6 +90,9 @@
 ```{include} ../modules/lastpass/schema.md
 ```
 
+```{include} ../modules/nscale/schema.md
+```
+
 ```{include} ../modules/oci/schema.md
 ```
 
